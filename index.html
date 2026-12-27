@@ -30,20 +30,42 @@
       <div class="row"><span id="count"></span><b class="streak"><svg viewBox="0 0 24 24" fill="#ed873a" stroke="none"><path d="M12 1C14 9 2 10 5 18a8 8 0 0 0 15-3q0-4-3-7 0 4-2 4Q17 5 12 1"/></svg><span id="streak"></span></b></div>
     </div>
   </section>
-  <div class="grid">
+  <nav>
+    <button id="plan">برنامه هفتگی</button><button id="stats">آمار مطالعه</button><button id="backup">پشتیبان‌گیری</button>
+  </nav>
+  <section id="storage" class="card" hidden>
+    <h2>پشتیبان‌گیری و بازیابی</h2>
+    <p>فایل شامل همه فعالیت‌ها، آمار و زمان باقی‌مانده است. تایمر هنگام بازیابی در حالت مکث قرار می‌گیرد.</p>
+    <div class="controls"><button id="download">دانلود پشتیبان</button><button class="light" id="upload">بازیابی از فایل</button></div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button id="undo" class="light" hidden>بازگشت به قبل از بازیابی</button>
+    <p id="message" role="status"></p>
+  </section>
+  <section id="calendar" class="card">
+    <div class="row"><button id="prev" class="light" aria-label="هفته قبل">→</button><b id="range"></b><button id="next" class="light" aria-label="هفته بعد">←</button></div>
+    <div id="week"></div><button id="today" class="light">بازگشت به امروز</button>
+  </section>
+  <section id="report" class="card" hidden>
+    <h2>گزارش هفته</h2><div id="totals"></div>
+    <div class="charts"><div><h3>زمان تمرکز روزانه</h3><div id="daily"></div></div>
+    <div><h3>زمان تمرکز به تفکیک مهارت</h3><div id="skills"></div></div></div>
+    <p>زمان فقط از تایمر ثبت می‌شود. برای فعالیت‌های قدیمی، تنها وضعیت انجام در آمار لحاظ می‌شود.</p>
+  </section>
+  <div class="grid" id="planner">
     <section class="card">
-      <div class="row"><h2><svg viewBox="0 0 24 24"><path d="m3 6 2 2 4-5M12 6h9M3 14l2 2 4-5m3 3h9M4 21h17"/></svg>برنامه امروز</h2>
+      <div class="row"><h2><svg viewBox="0 0 24 24"><path d="m3 6 2 2 4-5M12 6h9M3 14l2 2 4-5m3 3h9M4 21h17"/></svg><span id="dayTitle">برنامه امروز</span></h2>
       <button id="add"><svg viewBox="0 0 24 24"><use href="#plus"/></svg>افزودن فعالیت</button></div>
       <ul id="tasks"></ul>
       <div id="empty">
         <svg viewBox="0 0 100 80" stroke-width="2.5"><circle cx="50" cy="41" r="38" fill="#e6f4eb" stroke="none"/><g transform="rotate(8 50 40)"><rect x="29" y="13" width="43" height="56" rx="5" fill="#fff"/><path d="M38 10v7m12-7v7m12-7v7M40 31h21M40 41h15M40 51h11"/><circle cx="68" cy="57" r="13" fill="#ffda91"/><path d="m62 57 4 4 8-9"/></g></svg>
-        <h3>برای امروز چه تمرینی داری؟</h3>
+        <h3>برای این روز چه تمرینی داری؟</h3>
         <p>اولین فعالیتت را اضافه کن یا با یک برنامه نمونه شروع کن.</p>
         <button id="sample" class="light">افزودن برنامه نمونه</button>
       </div>
     </section>
     <section class="card timer">
       <h2><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m6 2 2-2m-8 8 3-4"/></svg>تایمر پومودورو</h2>
+      <select aria-label="فعالیت برای تمرکز" id="focus"></select><small id="focusHint"></small>
       <div id="choices" aria-label="مدت تمرکز"></div>
       <div id="ring"><div><output id="time" aria-live="off" dir="ltr"></output><span id="status"></span></div></div>
       <div class="controls"><button id="toggle"></button><button id="reset" class="light" aria-label="بازنشانی" title="بازنشانی"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
@@ -56,6 +78,12 @@
     <label>عنوان فعالیت<input name="title" required maxlength="100" autofocus placeholder="مثلاً مرور لغات درس سوم"></label>
     <label>مهارت<select name="skill"></select></label>
     <div class="row"><label>ساعت شروع<input type="time" name="start" required></label><label>پایان (اختیاری)<input type="time" name="end"></label></div>
+    <fieldset id="repeat"><legend>تکرار هفتگی (اختیاری)</legend>
+      <div id="weekdays"></div>
+      <label>تعداد هفته از تاریخ انتخابی<input name="weeks" type="number" min="1" max="52" value="4"></label>
+      <small>روز انتخابی همیشه اضافه می‌شود.</small>
+    </fieldset>
+    <label id="series" hidden><input type="checkbox" name="future"> اعمال روی تکرارهای انجام‌نشده بعدی هم</label>
     <p id="error" role="alert"></p>
     <div class="controls"><button>ذخیره فعالیت</button><button type="button" class="light" id="cancel">انصراف</button></div>
   </form>

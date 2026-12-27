@@ -1,21 +1,21 @@
 # Zabanyar
 
-A lightweight Persian RTL study planner. Schedule daily language practice, check off tasks, track consecutive study days and run a Pomodoro timer. No dependencies, build step or backend.
+An offline Persian RTL language planner built with plain HTML, CSS and JavaScript. No build tools or backend.
 
 ## Run
 
-1. From this folder, run `python3 -m http.server 8000 --bind 127.0.0.1`.
-2. Open http://localhost:8000/ and let the first load finish. Reload once to check offline access.
-3. Use your browser's Install option. For phones, publish the folder on HTTPS and open that URL. In iOS Safari, use Share → Add to Home Screen.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` here and open http://localhost:8000/. For phones, publish the folder over HTTPS, load it online and install from the browser menu. To update, open online, close all app windows and reopen. Bump the cache version in sw.js when changing assets.
 
-Use localhost or HTTPS for the service worker. Increment the cache version in sw.js when changing assets and close old tabs to activate the update.
+## Data and backups
 
-## MVP limits
+Use the same installed app, browser profile and origin. The first launch copies legacy study.days and study.timer into study.v2 without changing the originals. Never clear site data to update. Storage is local and can be evicted. Download JSON backups regularly and keep them private. Restore replaces current records after validation and confirmation, keeps one rollback snapshot and pauses the imported timer.
 
-- Data stays in localStorage for one browser and origin. Clearing site data removes it. Use one tab at a time.
-- Only today's plan is visible. A local day counts if it retains a completed task. Yesterday's streak remains visible until today's first completion or the next midnight.
-- Time ranges must end on the same day. Changing the timer preset resets the session. The timer uses the device clock and has no background alarm.
+## Limits
+
+- Use one window at a time. No account sync or background alarms.
+- Recurrence creates individual tasks for 1–52 weeks starting on the selected date. Edit one occurrence or include later incomplete ones.
+- Select a task from today's plan before focusing. Pausing, resetting and finishing record elapsed time. The weekly report includes active time as of opening it. Checking a task is separate from tracking time. Only completed tasks count for streaks. Legacy tasks have no inferred focus time.
 
 ## Next steps
 
-Add recurring tasks, weekly history, custom focus lengths and JSON export/import.
+Custom durations, monthly reports and optional reminders.

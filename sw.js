@@ -1,5 +1,5 @@
 const prefix = 'zabanyar-' + self.registration.scope + '-';
-const cacheName = prefix + 'v1';
+const cacheName = prefix + 'v2.1';
 const assets = [
   './', './index.html', './style.css', './app.js', './manifest.json',
   './hills.svg', './icon-192.png', './icon-512.png'
